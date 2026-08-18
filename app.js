@@ -4,7 +4,15 @@ const { errorHandler } = require('./middleware/errorHandler')
 
 const app = express()
 
-app.use(cors())
+const ALLOWED_ORIGINS = [
+  'https://frontend-qn7r.vercel.app',
+  'http://localhost:3000',
+]
+
+app.use(cors({
+  origin: ALLOWED_ORIGINS,
+  credentials: true,
+}))
 app.use(express.json())
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }))

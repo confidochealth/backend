@@ -8,8 +8,17 @@ const initSocket = require('./socket')
 connectDB()
 
 const server = http.createServer(app)
+
+const ALLOWED_ORIGINS = [
+  'https://frontend-qn7r.vercel.app',
+  'http://localhost:3000',
+]
+
 const io = new Server(server, {
-  cors: { origin: '*' },
+  cors: {
+    origin: ALLOWED_ORIGINS,
+    credentials: true,
+  },
 })
 
 initSocket(io)
